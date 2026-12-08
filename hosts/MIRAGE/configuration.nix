@@ -87,8 +87,9 @@
             # DHCPv6 client replies from the ISP
             iifname "enp1s0" udp dport 546 accept
 
-            # LAN access to router services
+            # LAN and Netbird access to router services
             iifname "enp2s0" tcp dport 22 accept
+            iifname "wt0" tcp dport 22 accept
             iifname "enp2s0" udp dport 53 accept
             iifname "enp2s0" tcp dport 53 accept
 
@@ -279,6 +280,13 @@
     description = "Jerome Siljan";
     extraGroups = ["wheel"];
     packages = with pkgs; [];
+
+    # Key-only SSH. Unlike NEMESIS this host previously had no authorized keys,
+    # so jerome could not log in remotely.
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGIM3s2S9uetJp24uZjoo9T+XEVCu3l5OVPTjh9EjmET jerome@BREAKDOWN"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXImI+w6zGv49qq4AwTEj7JFsA8fo9b/F8GqTozx+wT jerome@STARSCREAM"
+    ];
   };
 
   environment.systemPackages = with pkgs; [
