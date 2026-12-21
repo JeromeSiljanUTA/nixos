@@ -133,7 +133,9 @@
       };
     };
 
-    virtualHosts."redlib.nemesis.home.arpa" = {
+    # Was previously published as redlib.nemesis.home.arpa; this is the app
+    # that actually answers on 8001 (nolongerevil-server publishes 8001:8000).
+    virtualHosts."nolongerevil.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8001";
         proxyWebsockets = true;
