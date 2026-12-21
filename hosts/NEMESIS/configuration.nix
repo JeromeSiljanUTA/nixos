@@ -8,7 +8,6 @@
 
   imports = [
     ./hardware-configuration.nix
-    ./printing.nix
     ../../common/utils/utils.nix
     ../../common/ci/woodpecker.nix
   ];
@@ -23,7 +22,7 @@
   networking.hostName = "NEMESIS";
   networking.firewall.checkReversePath = false;
 
-  networking.firewall.allowedTCPPorts = [22 80 81 631 2222 3000 5000 8000 8001 8002 8003 8084 8096 8123 9091 29170];
+  networking.firewall.allowedTCPPorts = [22 80 81 2222 3000 5000 8000 8001 8002 8003 8084 8096 8123 9091 29170];
   networking.firewall.allowPing = true;
 
   # Matter/Thread discovery is mDNS on the LAN. Matter itself uses ephemeral
