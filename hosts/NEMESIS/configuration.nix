@@ -190,6 +190,9 @@
     };
 
     virtualHosts."tandoor.nemesis.home.arpa" = {
+      # Pass the original Host/X-Forwarded-Proto; Django otherwise builds
+      # absolute URLs (including allauth redirects) against 127.0.0.1:29170.
+      recommendedProxySettings = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:29170";
         proxyWebsockets = true;
