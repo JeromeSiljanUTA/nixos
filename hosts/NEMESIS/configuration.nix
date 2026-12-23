@@ -108,6 +108,7 @@
     virtualHosts."nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:81";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
         extraConfig = ''
           client_max_body_size 1G;
@@ -118,6 +119,7 @@
     virtualHosts."jellyfin.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8096";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -138,6 +140,7 @@
     virtualHosts."nolongerevil.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8001";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -145,6 +148,7 @@
     virtualHosts."lubelogger.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8084";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -154,6 +158,7 @@
     virtualHosts."matter.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:5580";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -161,13 +166,18 @@
     virtualHosts."homeassistant.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8123";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
 
+    # Immich compares the Origin host against the Host header on websocket
+    # upgrades; without forwarded headers it sees 127.0.0.1:2283 and rejects
+    # the connection as cross-origin.
     virtualHosts."immich.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:2283";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
         extraConfig = ''
           client_max_body_size 20G;
@@ -178,6 +188,7 @@
     virtualHosts."paperless.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8000";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -185,16 +196,17 @@
     virtualHosts."transmission.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:9091";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
 
     virtualHosts."tandoor.nemesis.home.arpa" = {
-      # Pass the original Host/X-Forwarded-Proto; Django otherwise builds
-      # absolute URLs (including allauth redirects) against 127.0.0.1:29170.
-      recommendedProxySettings = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:29170";
+        # Django otherwise builds absolute URLs (including allauth redirects)
+        # against 127.0.0.1:29170.
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -202,6 +214,7 @@
     virtualHosts."traccar.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8002";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -209,6 +222,7 @@
     virtualHosts."sftpgo.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8080";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -216,6 +230,7 @@
     virtualHosts."audiobookshelf.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:13378";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -223,6 +238,7 @@
     virtualHosts."searxng.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8888";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -230,6 +246,7 @@
     virtualHosts."firecrawl.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:3002";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -239,6 +256,7 @@
         # 8971 is Frigate's authenticated UI/API (5000 is unauthenticated and
         # meant for the internal docker network only).
         proxyPass = "http://127.0.0.1:8971";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
         extraConfig = ''
           client_max_body_size 1G;
@@ -249,6 +267,7 @@
     virtualHosts."vector-prime.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8912";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
       };
     };
@@ -265,6 +284,7 @@
     virtualHosts."matrix.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8008";
+        recommendedProxySettings = true;
         proxyWebsockets = true;
         extraConfig = ''
           client_max_body_size 10G;
@@ -275,6 +295,7 @@
     virtualHosts."fdroid.nemesis.home.arpa" = {
       locations."/fdroid/repo/" = {
         proxyPass = "http://127.0.0.1:8090/";
+        recommendedProxySettings = true;
         extraConfig = ''
           client_max_body_size 2G;
         '';
@@ -282,6 +303,7 @@
 
       locations."/upload/" = {
         proxyPass = "http://127.0.0.1:8091/";
+        recommendedProxySettings = true;
         extraConfig = ''
           client_max_body_size 2G;
           proxy_request_buffering off;
