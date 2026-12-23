@@ -50,8 +50,10 @@
     flake="$PWD#NEMESIS"
     unit="ci-nixos-rebuild-$RANDOM$$"
 
+    # No --collect: it unloads the unit as soon as it exits, and a failed unit
+    # that is already gone makes the is-failed check below report success.
     ${config.systemd.package}/bin/systemd-run \
-      --unit="$unit" --collect --no-block \
+      --unit="$unit" --no-block \
       --setenv=HOME=/var/lib/woodpecker \
       --setenv=GIT_CONFIG_COUNT=1 \
       --setenv=GIT_CONFIG_KEY_0=safe.directory \
@@ -64,8 +66,10 @@
     done
     if ${systemctl} is-failed --quiet "$unit"; then
       ${journalctl} -u "$unit" -n 50 --no-pager >&2
+      ${systemctl} reset-failed "$unit" || true
       exit 1
     fi
+    ${systemctl} reset-failed "$unit" || true
     echo "rebuild unit $unit finished successfully"
   '';
   rebuildWrapperPath = "/run/woodpecker/rebuild";
