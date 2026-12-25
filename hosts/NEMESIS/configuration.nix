@@ -235,6 +235,17 @@
       };
     };
 
+    # Pinchflat is a Phoenix LiveView app: the UI re-renders over
+    # /live/websocket, so the upgrade has to be proxied rather than long-polled.
+    # No client_max_body_size bump is needed - downloads are server-initiated.
+    virtualHosts."pinchflat.nemesis.home.arpa" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8945";
+        recommendedProxySettings = true;
+        proxyWebsockets = true;
+      };
+    };
+
     virtualHosts."searxng.nemesis.home.arpa" = {
       locations."/" = {
         proxyPass = "http://127.0.0.1:8888";
