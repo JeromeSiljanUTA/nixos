@@ -160,7 +160,12 @@
           DHCPv6Client = "always";
         };
 
-        linkConfig.RequiredForOnline = "routable";
+        linkConfig = {
+          RequiredForOnline = "routable";
+          # Spoofed locally-administered MAC so the ISP binds the lease to a
+          # different device and hands out a new WAN IP.
+          MACAddress = "02:96:ca:ba:01:33";
+        };
       };
 
       # LAN: the downstream network. The ISP doesn't delegate a prefix, so
