@@ -73,9 +73,36 @@
       background-color: @red;
     }
 
-    #mode, #window, #clock, #battery, #network, #pulseaudio, #tray, #custom-theme {
+    #mode, #window, #clock, #battery, #network, #pulseaudio, #tray, #custom-theme, #backlight-slider {
       padding: 0 10px;
       color: @fg1;
+    }
+
+    #backlight-slider slider {
+      min-width: 0;
+      min-height: 0;
+      opacity: 0;
+      background-image: none;
+      border: none;
+      box-shadow: none;
+    }
+
+    #backlight-slider trough {
+      min-width: 72px;
+      min-height: 6px;
+      border-radius: 3px;
+      background-color: @bg2;
+      border: 1px solid @bg3;
+    }
+
+    #backlight-slider highlight {
+      min-width: 4px;
+      border-radius: 3px;
+      background-color: @aqua;
+    }
+
+    #backlight-slider:hover highlight {
+      background-color: @orange;
     }
 
     #window {

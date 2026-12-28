@@ -24,7 +24,7 @@ in {
 
         modules-left = ["sway/workspaces" "sway/mode"];
         modules-center = ["clock"];
-        modules-right = ["custom/theme" "backlight" "battery" "network" "pulseaudio" "tray"];
+        modules-right = ["custom/theme" "backlight/slider" "battery" "network" "pulseaudio" "tray"];
 
         "sway/workspaces" = {
           format = "{name}";
@@ -53,11 +53,13 @@ in {
           on-click = "${theme.command}/bin/theme toggle";
         };
 
-        backlight = {
-          format = "{icon} {percent}%";
-          format-icons = ["󰃞" "󰃟" "󰃠"];
-          on-scroll-up = "brightnessctl set 5%+";
-          on-scroll-down = "brightnessctl set 5%-";
+        # A draggable bar instead of a sun icon, so it does not read as the
+        # light/dark toggle and a mis-click cannot jump the theme.
+        "backlight/slider" = {
+          min = 5;
+          max = 100;
+          interval = 500;
+          orientation = "horizontal";
         };
 
         battery = {
