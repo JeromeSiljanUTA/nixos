@@ -79,7 +79,7 @@
                 imports = [
                   ./home/jerome.nix
                   ./home/hosts/BREAKDOWN.nix
-                  forge.homeManagerModules.example
+                  forge.homeManagerModules.profiles
                 ];
               };
             };
@@ -107,7 +107,7 @@
                 imports = [
                   ./home/jerome.nix
                   ./home/hosts/STARSCREAM.nix
-                  forge.homeManagerModules.example
+                  forge.homeManagerModules.profiles
                 ];
               };
             };
@@ -131,7 +131,7 @@
               users.jerome = {
                 imports = [
                   ./home/jerome.nix
-                  forge.homeManagerModules.example
+                  forge.homeManagerModules.profiles
                 ];
               };
             };
