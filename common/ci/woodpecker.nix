@@ -41,7 +41,10 @@
   journalctl = "${config.systemd.package}/bin/journalctl";
   rebuildWrapper = pkgs.writeShellScript "woodpecker-nixos-rebuild" ''
     set -eu
-    # Nix refuses git/plain dirs it doesn't own; mark the checkout safe.
+    # Nix opens `git+file:` flake inputs with libgit2, which refuses a checkout
+    # owned by another user. libgit2 reads /etc/gitconfig (written by
+    # programs.git below) but ignores the GIT_CONFIG_* variables, so those
+    # only cover plain `git` calls in this environment.
     export HOME=/var/lib/woodpecker
     export GIT_CONFIG_COUNT=1
     export GIT_CONFIG_KEY_0=safe.directory
@@ -177,6 +180,16 @@ in {
       ];
     }
   ];
+
+  # --- system git config for the root-run rebuild -------------------------
+  # The rebuild runs as root over the agent-owned checkout in /tmp. Nix's
+  # libgit2 refuses that as "not owned by current user" unless
+  # safe.directory is in the system config, and it does not read the
+  # GIT_CONFIG_* env vars set in the wrapper/agent above.
+  programs.git = {
+    enable = true;
+    config.safe.directory = "*";
+  };
 
   # --- sops templates (secret files -> env files) --------------------------
   # Group-readable by the `woodpecker` group; both services join that group so
