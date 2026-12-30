@@ -22,13 +22,13 @@
   networking.hostName = "NEMESIS";
   networking.firewall.checkReversePath = false;
 
-  networking.firewall.allowedTCPPorts = [22 80 81 2222 3000 5000 8000 8001 8002 8003 8084 8096 8123 9091 29170];
+  networking.firewall.allowedTCPPorts = [22 80 81 2222 3000 5000 8000 8001 8002 8003 8084 8096 8123 9091 29170 8555];
   networking.firewall.allowPing = true;
 
   # Matter/Thread discovery is mDNS on the LAN. Matter itself uses ephemeral
   # UDP ports that must stay open (do not add port rules for it), but the
   # multicast announcements have to be allowed in.
-  networking.firewall.allowedUDPPorts = [5353];
+  networking.firewall.allowedUDPPorts = [5353 8555];
 
   # The OTBR container forwards between wpan0 and the LAN, which the host
   # kernel does; accept_ra stays at 2 so RAs from MIRAGE are still processed
