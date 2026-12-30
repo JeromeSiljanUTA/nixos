@@ -58,6 +58,7 @@
     ${config.systemd.package}/bin/systemd-run \
       --unit="$unit" --no-block \
       --setenv=HOME=/var/lib/woodpecker \
+      --setenv=PATH=${config.system.path}/bin \
       --setenv=GIT_CONFIG_COUNT=1 \
       --setenv=GIT_CONFIG_KEY_0=safe.directory \
       --setenv=GIT_CONFIG_VALUE_0='*' \
